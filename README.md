@@ -45,7 +45,7 @@ pip install -e .
 ### Define an Ontology
 
 ```python
-from foundry_ontology.core import Ontology, ObjectType, Property, LinkType, Cardinality
+from foundry_ontology.core import Ontology, ObjectType, Property, PropertyType, LinkType, Cardinality
 
 o = Ontology("my_ontology", "My Ontology", "1.0")
 o.register_object_type(ObjectType(
@@ -57,7 +57,7 @@ o.register_object_type(ObjectType(
         "name": Property("name", "Name", PropertyType.STRING),
     },
 ))
-o.register_link_type(LinkType("has_sensors", "Has Sensors", source_type="Asset", target_type="SensorReading", cardinality=Cardinality.ONE_TO_MANY))
+o.register_link_type(LinkType("has_sensor_readings", "Has Sensor Readings", source_type="Asset", target_type="SensorReading", cardinality=Cardinality.ONE_TO_MANY))
 ```
 
 ### Query via Links
